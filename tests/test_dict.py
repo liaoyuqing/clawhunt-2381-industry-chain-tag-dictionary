@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -181,13 +182,18 @@ def test_check_dict_full_suite_passes():
 
 
 def test_check_dict_script_exit_code_zero():
-    """check_dict.py 作为命令行工具可直接运行并返回 0。"""
+    """check_dict.py 作为命令行工具可直接运行并返回 0。
+
+    子进程在非交互管道下不会继承终端的 UTF-8 编码，所以显式注入 PYTHONIOENCODING，
+    避免控制台默认代码页（如 GBK）写中文时解码失败。
+    """
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
     result = subprocess.run(
         [sys.executable, str(ROOT / "tools" / "check_dict.py")],
-        cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
     )
-    assert result.returncode == 0, result.stdout[-2000:] + result.stderr[-2000:]
-    assert "RESULT: PASS" in result.stdout
+    assert result.returncode == 0, (result.stdout or "")[-2000:] + (result.stderr or "")[-2000:]
+    assert "RESULT: PASS" in (result.stdout or "")
 
 
 def test_negative_control_broken_reference_is_detected():

@@ -34,15 +34,26 @@ python tools/run_checks.py
 
 ```text
 [run] build-xlsx     exit=0 log=docs/checks/build-xlsx.log
-[run] render-graph   exit=0 log=docs/checks/render-graph.log
+[run] render-graph   exit=3 (degraded) log=docs/checks/render-graph.log
 [run] svg-fallback   exit=0 log=docs/checks/svg-fallback.log
 [run] check-dict     exit=0 log=docs/checks/check-dict.log
 [run] pytest         exit=0 log=docs/checks/pytest.log
 [run] ac-states      exit=0 log=docs/checks/ac-states.log
-[summary] steps=6 failed=[]
+[summary] steps=6 failed=[] degraded=['render-graph'] svg=present
 ```
 
-若本机没有 Graphviz，`render-graph` 一步会以退出码 3 结束并在日志里说明「未找到 Graphviz dot」，此时由 `svg-fallback` 兜底生成 SVG，整条流水线仍然是退出码 0。
+### 关系图的两条生成路径
+
+仓库里的 `docs/chain-graph.svg` 由 `python tools/svg_fallback.py` 生成（生成环境未安装 Graphviz）：
+
+```bash
+python tools/render_graph.py     # 有 Graphviz：写 DOT 并调用 dot -Tsvg 导出 SVG，退出码 0
+python tools/svg_fallback.py     # 无 Graphviz：纯 Python 渲染器直接写 SVG，退出码 0
+```
+
+**无 Graphviz 时自动降级**：`render-graph` 一步找不到 `dot` 会以退出码 3 结束并在 `docs/checks/render-graph.log` 里写明「未找到 Graphviz dot」，DOT 已经写出，SVG 由 `svg-fallback` 补上。
+`run_checks` 把退出码 3 记为 `degraded=['render-graph']` 而**不是** failed，且会额外确认 `docs/chain-graph.svg` 确实存在；
+若降级后 SVG 仍缺失则判失败。因此三种情况都不会误报：装了 Graphviz 走 dot、没装走降级、降级也失败才算失败。
 
 ## 二、目录结构
 
@@ -150,6 +161,8 @@ $ python -m pytest -q
 ```
 
 `pytest -v` 的逐用例结果见 [docs/checks/pytest.log](docs/checks/pytest.log)，30 个用例全部 PASSED、退出码 0。
+
+注意 `test_check_dict_script_exit_code_zero` 用子进程调用 `check_dict.py`：在中文 Windows 上子进程的 stdout 默认是 GBK（cp936），而读取方指定了 utf-8，中文会解码失败、`subprocess.run` 直接抛 `UnicodeDecodeError` 并让 `.stdout` 变成 `None`（表现为 `TypeError: argument of type 'NoneType' is not iterable`）。用例为此给子进程显式注入 `PYTHONIOENCODING=utf-8`，所以裸 `python -m pytest -q` 在任何控制台代码页下都稳定 30 passed。
 其中 3 个是**反向对照**用例，故意构造坏数据来证明检查真的会变红：
 
 - `test_negative_control_broken_reference_is_detected`：塞入不存在的编码 `ZZ-MID-99`，必须被判出
