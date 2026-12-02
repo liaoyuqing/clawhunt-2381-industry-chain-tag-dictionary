@@ -1,0 +1,126 @@
+digraph chain {
+  graph [rankdir=TB, splines=true, nodesep=0.28, ranksep=0.75, fontname="Microsoft YaHei", bgcolor="white", fontsize=20, label="产业链上下游关系图（共 5 条产业链 / 40 个环节 / 55 条关系边）", labelloc="t"];
+  node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, penwidth=1.4, margin="0.14,0.08"];
+  edge [fontname="Microsoft YaHei", fontsize=9, arrowsize=0.7];
+
+  subgraph cluster_legend { label="图例"; fontsize=12; color="#999999"; style="dashed"; node [shape=box];
+    legend_up [label="UP 上游", fillcolor="#FDE7C8", color="#C8862E"];
+    legend_mid [label="MID 中游", fillcolor="#DCEAF7", color="#2F6DA8"];
+    legend_down [label="DOWN 下游", fillcolor="#E2F0D9", color="#4A8A3A"];
+    legend_up -> legend_mid -> legend_down [color="#2F6DA8", label="上下游（链内）"];
+  }
+
+  subgraph cluster_HW {
+    label="智能硬件（HW）"; fontsize=15; color="#BBBBBB";
+    "HW-UP-01" [label="HW-UP-01\\n芯片与主控", fillcolor="#FDE7C8", color="#C8862E"];
+    "HW-UP-02" [label="HW-UP-02\\n电子元器件", fillcolor="#FDE7C8", color="#C8862E"];
+    "HW-UP-03" [label="HW-UP-03\\n结构与模具", fillcolor="#FDE7C8", color="#C8862E"];
+    "HW-MID-01" [label="HW-MID-01\\n整机设计与制造", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "HW-MID-02" [label="HW-MID-02\\n嵌入式软件与固件", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "HW-MID-03" [label="HW-MID-03\\n检测认证服务", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "HW-DOWN-01" [label="HW-DOWN-01\\n渠道分销与零售", fillcolor="#E2F0D9", color="#4A8A3A"];
+    "HW-DOWN-02" [label="HW-DOWN-02\\n售后服务与运维", fillcolor="#E2F0D9", color="#4A8A3A"];
+  }
+  subgraph cluster_MX {
+    label="新能源（MX）"; fontsize=15; color="#BBBBBB";
+    "MX-UP-01" [label="MX-UP-01\\n锂矿与原材料", fillcolor="#FDE7C8", color="#C8862E"];
+    "MX-UP-02" [label="MX-UP-02\\n正负极与隔膜材料", fillcolor="#FDE7C8", color="#C8862E"];
+    "MX-MID-01" [label="MX-MID-01\\n电芯制造", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "MX-MID-02" [label="MX-MID-02\\n储能系统集成", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "MX-MID-03" [label="MX-MID-03\\n光伏与逆变器", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "MX-DOWN-01" [label="MX-DOWN-01\\n充电网络运营", fillcolor="#E2F0D9", color="#4A8A3A"];
+    "MX-DOWN-02" [label="MX-DOWN-02\\n电动出行与终端客户", fillcolor="#E2F0D9", color="#4A8A3A"];
+    "MX-DOWN-03" [label="MX-DOWN-03\\n电力交易与碳资产", fillcolor="#E2F0D9", color="#4A8A3A"];
+  }
+  subgraph cluster_YX {
+    label="生物医药（YX）"; fontsize=15; color="#BBBBBB";
+    "YX-UP-01" [label="YX-UP-01\\n原料药与中间体", fillcolor="#FDE7C8", color="#C8862E"];
+    "YX-UP-02" [label="YX-UP-02\\n科研试剂与耗材", fillcolor="#FDE7C8", color="#C8862E"];
+    "YX-UP-03" [label="YX-UP-03\\n制药装备与耗材", fillcolor="#FDE7C8", color="#C8862E"];
+    "YX-MID-01" [label="YX-MID-01\\n研发外包 CRO", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "YX-MID-02" [label="YX-MID-02\\n生产外包 CDMO", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "YX-MID-03" [label="YX-MID-03\\n临床与注册", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "YX-DOWN-01" [label="YX-DOWN-01\\n商业分销与配送", fillcolor="#E2F0D9", color="#4A8A3A"];
+    "YX-DOWN-02" [label="YX-DOWN-02\\n医院与连锁药房", fillcolor="#E2F0D9", color="#4A8A3A"];
+  }
+  subgraph cluster_MY {
+    label="企业软件（MY）"; fontsize=15; color="#BBBBBB";
+    "MY-UP-01" [label="MY-UP-01\\n云基础设施", fillcolor="#FDE7C8", color="#C8862E"];
+    "MY-UP-02" [label="MY-UP-02\\n大模型与算法", fillcolor="#FDE7C8", color="#C8862E"];
+    "MY-UP-03" [label="MY-UP-03\\n行业数据集与知识库", fillcolor="#FDE7C8", color="#C8862E"];
+    "MY-MID-01" [label="MY-MID-01\\nSaaS 应用研发", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "MY-MID-02" [label="MY-MID-02\\n实施与集成", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "MY-MID-03" [label="MY-MID-03\\n安全与合规", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "MY-DOWN-01" [label="MY-DOWN-01\\n渠道与生态合作", fillcolor="#E2F0D9", color="#4A8A3A"];
+    "MY-DOWN-02" [label="MY-DOWN-02\\n企业客户数字化运营", fillcolor="#E2F0D9", color="#4A8A3A"];
+  }
+  subgraph cluster_BP {
+    label="消费品牌（BP）"; fontsize=15; color="#BBBBBB";
+    "BP-UP-01" [label="BP-UP-01\\n原料供应", fillcolor="#FDE7C8", color="#C8862E"];
+    "BP-UP-02" [label="BP-UP-02\\n包装与印刷", fillcolor="#FDE7C8", color="#C8862E"];
+    "BP-MID-01" [label="BP-MID-01\\nOEM 代工制造", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "BP-MID-02" [label="BP-MID-02\\n品牌运营与设计", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "BP-MID-03" [label="BP-MID-03\\n内容营销与代运营", fillcolor="#DCEAF7", color="#2F6DA8"];
+    "BP-DOWN-01" [label="BP-DOWN-01\\n分销零售与电商平台", fillcolor="#E2F0D9", color="#4A8A3A"];
+    "BP-DOWN-02" [label="BP-DOWN-02\\n会员与复购运营", fillcolor="#E2F0D9", color="#4A8A3A"];
+    "BP-DOWN-03" [label="BP-DOWN-03\\n物流与仓储配送", fillcolor="#E2F0D9", color="#4A8A3A"];
+  }
+
+  "HW-UP-01" -> "HW-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "HW-UP-01" -> "HW-MID-02" [color="#2F6DA8", penwidth=1.2];
+  "HW-UP-01" -> "HW-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "HW-UP-01" -> "HW-UP-02" [color="#2F6DA8", penwidth=1.2];
+  "HW-UP-02" -> "HW-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "HW-UP-03" -> "HW-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "HW-UP-03" -> "HW-MID-02" [color="#2F6DA8", penwidth=1.2];
+  "HW-MID-01" -> "HW-DOWN-01" [color="#2F6DA8", penwidth=1.2];
+  "HW-MID-01" -> "HW-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "HW-MID-02" -> "HW-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "HW-MID-03" -> "HW-DOWN-01" [color="#2F6DA8", penwidth=1.2];
+  "HW-DOWN-01" -> "HW-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "MX-UP-01" -> "MX-UP-02" [color="#2F6DA8", penwidth=1.2];
+  "MX-UP-02" -> "MX-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "MX-UP-02" -> "MX-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "MX-MID-01" -> "MX-MID-02" [color="#2F6DA8", penwidth=1.2];
+  "MX-MID-01" -> "MX-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "MX-MID-02" -> "MX-DOWN-01" [color="#2F6DA8", penwidth=1.2];
+  "MX-MID-02" -> "MX-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "MX-MID-02" -> "MX-DOWN-03" [color="#2F6DA8", penwidth=1.2];
+  "MX-MID-03" -> "MX-DOWN-01" [color="#2F6DA8", penwidth=1.2];
+  "MX-MID-03" -> "MX-DOWN-03" [color="#2F6DA8", penwidth=1.2];
+  "MX-DOWN-01" -> "MX-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "YX-UP-01" -> "YX-MID-02" [color="#2F6DA8", penwidth=1.2];
+  "YX-UP-02" -> "YX-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "YX-UP-02" -> "YX-MID-02" [color="#2F6DA8", penwidth=1.2];
+  "YX-UP-03" -> "YX-MID-02" [color="#2F6DA8", penwidth=1.2];
+  "YX-MID-01" -> "YX-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "YX-MID-02" -> "YX-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "YX-MID-03" -> "YX-DOWN-01" [color="#2F6DA8", penwidth=1.2];
+  "YX-DOWN-01" -> "YX-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "MY-UP-01" -> "MY-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "MY-UP-01" -> "MY-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "MY-UP-01" -> "MY-UP-02" [color="#2F6DA8", penwidth=1.2];
+  "MY-UP-02" -> "MY-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "MY-UP-02" -> "MY-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "MY-UP-03" -> "MY-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "MY-MID-01" -> "MY-DOWN-01" [color="#2F6DA8", penwidth=1.2];
+  "MY-MID-01" -> "MY-MID-02" [color="#2F6DA8", penwidth=1.2];
+  "MY-MID-01" -> "MY-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "MY-MID-02" -> "MY-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "MY-MID-03" -> "MY-DOWN-01" [color="#2F6DA8", penwidth=1.2];
+  "MY-DOWN-01" -> "MY-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "BP-UP-01" -> "BP-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "BP-UP-01" -> "BP-UP-02" [color="#2F6DA8", penwidth=1.2];
+  "BP-UP-02" -> "BP-MID-01" [color="#2F6DA8", penwidth=1.2];
+  "BP-UP-02" -> "BP-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "BP-MID-01" -> "BP-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "BP-MID-01" -> "BP-DOWN-03" [color="#2F6DA8", penwidth=1.2];
+  "BP-MID-01" -> "BP-MID-02" [color="#2F6DA8", penwidth=1.2];
+  "BP-MID-01" -> "BP-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "BP-MID-02" -> "BP-MID-03" [color="#2F6DA8", penwidth=1.2];
+  "BP-MID-03" -> "BP-DOWN-01" [color="#2F6DA8", penwidth=1.2];
+  "BP-DOWN-01" -> "BP-DOWN-02" [color="#2F6DA8", penwidth=1.2];
+  "BP-DOWN-01" -> "BP-DOWN-03" [color="#2F6DA8", penwidth=1.2];
+  "MY-UP-01" -> "HW-MID-02" [style=dashed, color="#D9822B", penwidth=1.4, label="跨链"];
+  "HW-UP-01" -> "MX-MID-02" [style=dashed, color="#D9822B", penwidth=1.4, label="跨链"];
+}

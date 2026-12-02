@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3280" height="374" viewBox="0 0 3280 374" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DA8"/>
+    </marker>
+    <marker id="arrowCross" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#D9822B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="3280" height="374" fill="#FFFFFF"/>
+  <text x="1640" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F2D3D">产业链上下游关系图（5 条产业链 / 40 个环节 / 55 条关系边）</text>
+  <rect x="40" y="52" width="22" height="14" rx="4" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+  <text x="70" y="64" font-size="12" fill="#333333">UP</text>
+  <rect x="190" y="52" width="22" height="14" rx="4" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+  <text x="220" y="64" font-size="12" fill="#333333">MID</text>
+  <rect x="340" y="52" width="22" height="14" rx="4" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+  <text x="370" y="64" font-size="12" fill="#333333">DOWN</text>
+  <line class="legend" x1="500" y1="59" x2="550" y2="59" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="558" y="64" font-size="12" fill="#333333">链内上下游（上游 → 下游）</text>
+  <line class="legend" x1="740" y1="59" x2="790" y2="59" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrowCross)"/>
+  <text x="798" y="64" font-size="12" fill="#333333">跨链桥接</text>
+  <rect x="40" y="88" width="626" height="252" rx="10" fill="none" stroke="#BBBBBB" stroke-dasharray="5 4"/>
+  <text x="54" y="107" font-size="14" font-weight="bold" fill="#1F2D3D">智能硬件（HW）</text>
+  <text x="52" y="113" font-size="10" fill="#8A8A8A">—— 上游 UP</text>
+  <text x="52" y="195" font-size="10" fill="#8A8A8A">—— 中游 MID</text>
+  <text x="52" y="277" font-size="10" fill="#8A8A8A">—— 下游 DOWN</text>
+  <rect x="686" y="88" width="626" height="252" rx="10" fill="none" stroke="#BBBBBB" stroke-dasharray="5 4"/>
+  <text x="700" y="107" font-size="14" font-weight="bold" fill="#1F2D3D">新能源（MX）</text>
+  <text x="698" y="113" font-size="10" fill="#8A8A8A">—— 上游 UP</text>
+  <text x="698" y="195" font-size="10" fill="#8A8A8A">—— 中游 MID</text>
+  <text x="698" y="277" font-size="10" fill="#8A8A8A">—— 下游 DOWN</text>
+  <rect x="1332" y="88" width="626" height="252" rx="10" fill="none" stroke="#BBBBBB" stroke-dasharray="5 4"/>
+  <text x="1346" y="107" font-size="14" font-weight="bold" fill="#1F2D3D">生物医药（YX）</text>
+  <text x="1344" y="113" font-size="10" fill="#8A8A8A">—— 上游 UP</text>
+  <text x="1344" y="195" font-size="10" fill="#8A8A8A">—— 中游 MID</text>
+  <text x="1344" y="277" font-size="10" fill="#8A8A8A">—— 下游 DOWN</text>
+  <rect x="1978" y="88" width="626" height="252" rx="10" fill="none" stroke="#BBBBBB" stroke-dasharray="5 4"/>
+  <text x="1992" y="107" font-size="14" font-weight="bold" fill="#1F2D3D">企业软件（MY）</text>
+  <text x="1990" y="113" font-size="10" fill="#8A8A8A">—— 上游 UP</text>
+  <text x="1990" y="195" font-size="10" fill="#8A8A8A">—— 中游 MID</text>
+  <text x="1990" y="277" font-size="10" fill="#8A8A8A">—— 下游 DOWN</text>
+  <rect x="2624" y="88" width="626" height="252" rx="10" fill="none" stroke="#BBBBBB" stroke-dasharray="5 4"/>
+  <text x="2638" y="107" font-size="14" font-weight="bold" fill="#1F2D3D">消费品牌（BP）</text>
+  <text x="2636" y="113" font-size="10" fill="#8A8A8A">—— 上游 UP</text>
+  <text x="2636" y="195" font-size="10" fill="#8A8A8A">—— 中游 MID</text>
+  <text x="2636" y="277" font-size="10" fill="#8A8A8A">—— 下游 DOWN</text>
+  <line class="chain-edge" x1="153" y1="166" x2="153" y2="200" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 153 142 Q 255 213 357 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 153 142 Q 357 213 561 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 153 142 Q 255 172 357 142" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 357 142 Q 255 153 153 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 561 142 Q 357 153 153 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 561 142 Q 459 153 357 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line class="chain-edge" x1="153" y1="248" x2="153" y2="282" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 153 224 Q 255 295 357 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line class="chain-edge" x1="357" y1="248" x2="357" y2="282" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 561 224 Q 357 235 153 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 153 306 Q 255 336 357 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 799 142 Q 901 172 1003 142" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1003 142 Q 901 153 799 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1003 142 Q 1105 213 1207 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 799 224 Q 901 254 1003 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 799 224 Q 1003 254 1207 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1003 224 Q 901 235 799 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line class="chain-edge" x1="1003" y1="248" x2="1003" y2="282" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1003 224 Q 1105 295 1207 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1207 224 Q 1003 235 799 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line class="chain-edge" x1="1207" y1="248" x2="1207" y2="282" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 799 306 Q 901 336 1003 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1445 142 Q 1547 213 1649 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1649 142 Q 1547 153 1445 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line class="chain-edge" x1="1649" y1="166" x2="1649" y2="200" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1853 142 Q 1751 153 1649 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1445 224 Q 1649 254 1853 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1649 224 Q 1751 254 1853 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1853 224 Q 1649 235 1445 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 1445 306 Q 1547 336 1649 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line class="chain-edge" x1="2091" y1="166" x2="2091" y2="200" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2091 142 Q 2295 213 2499 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2091 142 Q 2193 172 2295 142" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2295 142 Q 2193 153 2091 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2295 142 Q 2397 213 2499 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2499 142 Q 2295 153 2091 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line class="chain-edge" x1="2091" y1="248" x2="2091" y2="282" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2091 224 Q 2193 254 2295 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2091 224 Q 2295 254 2499 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line class="chain-edge" x1="2295" y1="248" x2="2295" y2="282" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2499 224 Q 2295 235 2091 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2091 306 Q 2193 336 2295 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line class="chain-edge" x1="2737" y1="166" x2="2737" y2="200" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2737 142 Q 2839 172 2941 142" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2941 142 Q 2839 153 2737 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2941 142 Q 3043 213 3145 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2737 224 Q 2839 295 2941 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2737 224 Q 2941 295 3145 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2737 224 Q 2839 254 2941 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2737 224 Q 2941 254 3145 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2941 224 Q 3043 254 3145 224" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 3145 224 Q 2941 235 2737 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2737 306 Q 2839 336 2941 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="chain-edge" d="M 2737 306 Q 2941 336 3145 306" fill="none" stroke="#2F6DA8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path class="cross-edge" d="M 1998 142 C 1224 102 1224 184 450 224" fill="none" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrowCross)"/>
+  <path class="cross-edge" d="M 246 142 C 578 102 578 184 910 224" fill="none" stroke="#D9822B" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrowCross)"/>
+  <g><rect x="60" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="153" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">HW-UP-01</text>
+    <text x="153" y="155" text-anchor="middle" font-size="12" fill="#333333">芯片与主控</text></g>
+  <g><rect x="264" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="357" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">HW-UP-02</text>
+    <text x="357" y="155" text-anchor="middle" font-size="12" fill="#333333">电子元器件</text></g>
+  <g><rect x="468" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="561" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">HW-UP-03</text>
+    <text x="561" y="155" text-anchor="middle" font-size="12" fill="#333333">结构与模具</text></g>
+  <g><rect x="60" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="153" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">HW-MID-01</text>
+    <text x="153" y="237" text-anchor="middle" font-size="12" fill="#333333">整机设计与制造</text></g>
+  <g><rect x="264" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="357" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">HW-MID-02</text>
+    <text x="357" y="237" text-anchor="middle" font-size="12" fill="#333333">嵌入式软件与固件</text></g>
+  <g><rect x="468" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="561" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">HW-MID-03</text>
+    <text x="561" y="237" text-anchor="middle" font-size="12" fill="#333333">检测认证服务</text></g>
+  <g><rect x="60" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="153" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">HW-DOWN-01</text>
+    <text x="153" y="319" text-anchor="middle" font-size="12" fill="#333333">渠道分销与零售</text></g>
+  <g><rect x="264" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="357" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">HW-DOWN-02</text>
+    <text x="357" y="319" text-anchor="middle" font-size="12" fill="#333333">售后服务与运维</text></g>
+  <g><rect x="706" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="799" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MX-UP-01</text>
+    <text x="799" y="155" text-anchor="middle" font-size="12" fill="#333333">锂矿与原材料</text></g>
+  <g><rect x="910" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="1003" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MX-UP-02</text>
+    <text x="1003" y="155" text-anchor="middle" font-size="12" fill="#333333">正负极与隔膜材料</text></g>
+  <g><rect x="706" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="799" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MX-MID-01</text>
+    <text x="799" y="237" text-anchor="middle" font-size="12" fill="#333333">电芯制造</text></g>
+  <g><rect x="910" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="1003" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MX-MID-02</text>
+    <text x="1003" y="237" text-anchor="middle" font-size="12" fill="#333333">储能系统集成</text></g>
+  <g><rect x="1114" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="1207" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MX-MID-03</text>
+    <text x="1207" y="237" text-anchor="middle" font-size="12" fill="#333333">光伏与逆变器</text></g>
+  <g><rect x="706" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="799" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MX-DOWN-01</text>
+    <text x="799" y="319" text-anchor="middle" font-size="12" fill="#333333">充电网络运营</text></g>
+  <g><rect x="910" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="1003" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MX-DOWN-02</text>
+    <text x="1003" y="319" text-anchor="middle" font-size="12" fill="#333333">电动出行与终端客户</text></g>
+  <g><rect x="1114" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="1207" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MX-DOWN-03</text>
+    <text x="1207" y="319" text-anchor="middle" font-size="12" fill="#333333">电力交易与碳资产</text></g>
+  <g><rect x="1352" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="1445" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">YX-UP-01</text>
+    <text x="1445" y="155" text-anchor="middle" font-size="12" fill="#333333">原料药与中间体</text></g>
+  <g><rect x="1556" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="1649" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">YX-UP-02</text>
+    <text x="1649" y="155" text-anchor="middle" font-size="12" fill="#333333">科研试剂与耗材</text></g>
+  <g><rect x="1760" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="1853" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">YX-UP-03</text>
+    <text x="1853" y="155" text-anchor="middle" font-size="12" fill="#333333">制药装备与耗材</text></g>
+  <g><rect x="1352" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="1445" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">YX-MID-01</text>
+    <text x="1445" y="237" text-anchor="middle" font-size="12" fill="#333333">研发外包 CRO</text></g>
+  <g><rect x="1556" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="1649" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">YX-MID-02</text>
+    <text x="1649" y="237" text-anchor="middle" font-size="12" fill="#333333">生产外包 CDMO</text></g>
+  <g><rect x="1760" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="1853" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">YX-MID-03</text>
+    <text x="1853" y="237" text-anchor="middle" font-size="12" fill="#333333">临床与注册</text></g>
+  <g><rect x="1352" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="1445" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">YX-DOWN-01</text>
+    <text x="1445" y="319" text-anchor="middle" font-size="12" fill="#333333">商业分销与配送</text></g>
+  <g><rect x="1556" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="1649" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">YX-DOWN-02</text>
+    <text x="1649" y="319" text-anchor="middle" font-size="12" fill="#333333">医院与连锁药房</text></g>
+  <g><rect x="1998" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="2091" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MY-UP-01</text>
+    <text x="2091" y="155" text-anchor="middle" font-size="12" fill="#333333">云基础设施</text></g>
+  <g><rect x="2202" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="2295" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MY-UP-02</text>
+    <text x="2295" y="155" text-anchor="middle" font-size="12" fill="#333333">大模型与算法</text></g>
+  <g><rect x="2406" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="2499" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MY-UP-03</text>
+    <text x="2499" y="155" text-anchor="middle" font-size="12" fill="#333333">行业数据集与知识库</text></g>
+  <g><rect x="1998" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="2091" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MY-MID-01</text>
+    <text x="2091" y="237" text-anchor="middle" font-size="12" fill="#333333">SaaS 应用研发</text></g>
+  <g><rect x="2202" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="2295" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MY-MID-02</text>
+    <text x="2295" y="237" text-anchor="middle" font-size="12" fill="#333333">实施与集成</text></g>
+  <g><rect x="2406" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="2499" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MY-MID-03</text>
+    <text x="2499" y="237" text-anchor="middle" font-size="12" fill="#333333">安全与合规</text></g>
+  <g><rect x="1998" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="2091" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MY-DOWN-01</text>
+    <text x="2091" y="319" text-anchor="middle" font-size="12" fill="#333333">渠道与生态合作</text></g>
+  <g><rect x="2202" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="2295" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">MY-DOWN-02</text>
+    <text x="2295" y="319" text-anchor="middle" font-size="12" fill="#333333">企业客户数字化运营</text></g>
+  <g><rect x="2644" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="2737" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">BP-UP-01</text>
+    <text x="2737" y="155" text-anchor="middle" font-size="12" fill="#333333">原料供应</text></g>
+  <g><rect x="2848" y="118" width="186" height="48" rx="8" fill="#FDE7C8" stroke="#C8862E" stroke-width="1.4"/>
+    <text x="2941" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">BP-UP-02</text>
+    <text x="2941" y="155" text-anchor="middle" font-size="12" fill="#333333">包装与印刷</text></g>
+  <g><rect x="2644" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="2737" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">BP-MID-01</text>
+    <text x="2737" y="237" text-anchor="middle" font-size="12" fill="#333333">OEM 代工制造</text></g>
+  <g><rect x="2848" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="2941" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">BP-MID-02</text>
+    <text x="2941" y="237" text-anchor="middle" font-size="12" fill="#333333">品牌运营与设计</text></g>
+  <g><rect x="3052" y="200" width="186" height="48" rx="8" fill="#DCEAF7" stroke="#2F6DA8" stroke-width="1.4"/>
+    <text x="3145" y="219" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">BP-MID-03</text>
+    <text x="3145" y="237" text-anchor="middle" font-size="12" fill="#333333">内容营销与代运营</text></g>
+  <g><rect x="2644" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="2737" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">BP-DOWN-01</text>
+    <text x="2737" y="319" text-anchor="middle" font-size="12" fill="#333333">分销零售与电商平台</text></g>
+  <g><rect x="2848" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="2941" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">BP-DOWN-02</text>
+    <text x="2941" y="319" text-anchor="middle" font-size="12" fill="#333333">会员与复购运营</text></g>
+  <g><rect x="3052" y="282" width="186" height="48" rx="8" fill="#E2F0D9" stroke="#4A8A3A" stroke-width="1.4"/>
+    <text x="3145" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2D3D">BP-DOWN-03</text>
+    <text x="3145" y="319" text-anchor="middle" font-size="12" fill="#333333">物流与仓储配送</text></g>
+</svg>

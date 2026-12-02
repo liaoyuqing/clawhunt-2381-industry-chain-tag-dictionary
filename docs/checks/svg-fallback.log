@@ -1,0 +1,2 @@
+# step=svg-fallback exit=0 cmd=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe tools/svg_fallback.py
+OK wrote docs\chain-graph.svg bytes=25346

@@ -1,0 +1,18 @@
+# step=ac-states exit=0 cmd=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe tools/ac_states.py
+AC	检查项	期望值	实测值	证据文件
+AC1	产业链数量	>= 5	5	data/chains.json
+AC1	单条链最少环节数	>= 6	8	data/chains.json
+AC1	每条链上中下游齐全	true	true	data/chains.json
+AC1	环节总数	> 0	40	dist/chains.xlsx
+AC2	没有任何上下游关系的环节数	0	0	data/chains.json
+AC2	引用但不存在的编码数	0	0	tools/check_dict.py 输出
+AC2	上下游双向不自洽的关系数	0	0	tools/check_dict.py 输出
+AC2	环节字段完整率	100%	100%	data/chains.json
+AC2	典型合作对象引用总数	> 0	49	data/chains.json
+AC3	关系图文件 docs/chain-graph.svg	存在且可解析	存在 bytes=25122	docs/chain-graph.svg
+AC3	关系图节点数	40	40	docs/chain-graph.svg
+AC3	关系图链内边数	55	55	docs/chain-graph.svg
+AC3	关系图跨链边数	2	2	docs/chain-graph.svg
+AC3	DOT 源文件	存在	存在	docs/chain-graph.dot
+
+OK wrote docs\checks\ac-states.log rows=14

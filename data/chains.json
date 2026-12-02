@@ -1,0 +1,1212 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-02",
+  "description": "产业链环节标签字典：描述企业在产业链中的位置，供匹配引擎做上下游配对。全部为虚构样例数据，不含任何真实企业或个人信息。",
+  "encoding_rule": {
+    "pattern": "^[A-Z]{2}-(UP|MID|DOWN)-\\d{2}$",
+    "fields": [
+      {
+        "pos": "第 1-2 位",
+        "name": "chain_code",
+        "desc": "产业链两字母缩写：硬件类取英文首字母组合，见 chains[] 的 code 字段"
+      },
+      {
+        "pos": "第 4-6 位",
+        "name": "layer",
+        "desc": "环节层级：UP 上游 / MID 中游 / DOWN 下游"
+      },
+      {
+        "pos": "第 8-9 位",
+        "name": "seq",
+        "desc": "该产业链、该层级内的两位序号（01 起，不超过 99，字典内不保证连续）"
+      }
+    ],
+    "example": "IH 规则样例：MX-MID-02 表示新能源链、中游、第 2 个环节（储能系统集成）",
+    "status_codes": {
+      "L1": "活跃（当期可售/可采购）",
+      "L2": "观察（产能或政策调整中）",
+      "L3": "停用（原则上不再参与新匹配）"
+    }
+  },
+  "matching_rule": {
+    "direction": "edge 表示 <from 的成功依赖 to 的供给>；上游 → 下游",
+    "pair": "若企业 A 所在环节存在指向企业 B 所在环节的边（任意一跳），则 A 是 B 的上游候选，B 是 A 的下游候选",
+    "no_match": "不同产业链之间默认不产生配对，除非靠 cross_chain_bridge 字段显式声明",
+    "self_pair_forbidden": true
+  },
+  "layers": [
+    {
+      "code": "UP",
+      "name": "上游",
+      "desc": "原材料、部件、能力底座与专业服务供给方"
+    },
+    {
+      "code": "MID",
+      "name": "中游",
+      "desc": "把上游要素加工集成成可售产品与方案的环节"
+    },
+    {
+      "code": "DOWN",
+      "name": "下游",
+      "desc": "面向终端客户交付、运营与分销的环节"
+    }
+  ],
+  "cross_chain_bridge": [
+    {
+      "from": "MY-UP-01",
+      "to": "HW-MID-02",
+      "note": "云资源承载设备侧固件与云服务，跨链桥接示例"
+    },
+    {
+      "from": "HW-UP-01",
+      "to": "MX-MID-02",
+      "note": "芯片供应储能系统的控制与采集模块，跨链桥接示例"
+    }
+  ],
+  "chains": [
+    {
+      "code": "HW",
+      "name": "智能硬件",
+      "name_en": "Smart Hardware",
+      "definition": "从芯片与元器件、整机设计与制造，到渠道分销与终端用户的消费级与工业级智能硬件产业。",
+      "segment_count": 8,
+      "segments": [
+        {
+          "code": "HW-UP-01",
+          "name": "芯片与主控",
+          "name_en": "SoC & MCU",
+          "chain_code": "HW",
+          "chain_name": "智能硬件",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "提供主控 SoC、MCU 与电源管理芯片，决定整机的算力与功耗上限。",
+          "upstream": [],
+          "downstream": [
+            "HW-MID-01",
+            "HW-MID-02",
+            "HW-MID-03",
+            "HW-UP-02"
+          ],
+          "adjacent": [
+            "HW-MID-01",
+            "HW-MID-02",
+            "HW-MID-03",
+            "HW-UP-02"
+          ],
+          "partners": [
+            "HW-UP-02",
+            "HW-UP-03"
+          ],
+          "example_company": "示例企业-芯原-01"
+        },
+        {
+          "code": "HW-UP-02",
+          "name": "电子元器件",
+          "name_en": "Passive Components",
+          "chain_code": "HW",
+          "chain_name": "智能硬件",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "电容、电阻、连接器、传感器等被动与传感元器件供应。",
+          "upstream": [
+            "HW-UP-01"
+          ],
+          "downstream": [
+            "HW-MID-01"
+          ],
+          "adjacent": [
+            "HW-MID-01",
+            "HW-UP-01"
+          ],
+          "partners": [
+            "HW-UP-03"
+          ],
+          "example_company": "示例企业-元创-02"
+        },
+        {
+          "code": "HW-UP-03",
+          "name": "结构与模具",
+          "name_en": "Enclosure & Tooling",
+          "chain_code": "HW",
+          "chain_name": "智能硬件",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "外壳结构件设计、模具开发与注塑件供应，决定整机外观与量产良率。",
+          "upstream": [],
+          "downstream": [
+            "HW-MID-01",
+            "HW-MID-02"
+          ],
+          "adjacent": [
+            "HW-MID-01",
+            "HW-MID-02"
+          ],
+          "partners": [
+            "HW-UP-02"
+          ],
+          "example_company": "示例企业-模界-03"
+        },
+        {
+          "code": "HW-MID-01",
+          "name": "整机设计与制造",
+          "name_en": "Product ODM/OEM",
+          "chain_code": "HW",
+          "chain_name": "智能硬件",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "承接品牌方的整机方案设计、工程样机与批量代工制造。",
+          "upstream": [
+            "HW-UP-01",
+            "HW-UP-02",
+            "HW-UP-03"
+          ],
+          "downstream": [
+            "HW-DOWN-01",
+            "HW-DOWN-02"
+          ],
+          "adjacent": [
+            "HW-DOWN-01",
+            "HW-DOWN-02",
+            "HW-UP-01",
+            "HW-UP-02",
+            "HW-UP-03"
+          ],
+          "partners": [
+            "HW-UP-01",
+            "HW-UP-03"
+          ],
+          "example_company": "示例企业-智造-01"
+        },
+        {
+          "code": "HW-MID-02",
+          "name": "嵌入式软件与固件",
+          "name_en": "Firmware & Embedded Software",
+          "chain_code": "HW",
+          "chain_name": "智能硬件",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "为整机提供驱动、固件与设备侧智能能力，做软硬协同优化。",
+          "upstream": [
+            "HW-UP-01",
+            "HW-UP-03"
+          ],
+          "downstream": [
+            "HW-DOWN-02"
+          ],
+          "adjacent": [
+            "HW-DOWN-02",
+            "HW-UP-01",
+            "HW-UP-03"
+          ],
+          "partners": [
+            "HW-MID-01"
+          ],
+          "example_company": "示例企业-固维-02"
+        },
+        {
+          "code": "HW-MID-03",
+          "name": "检测认证服务",
+          "name_en": "Testing & Certification",
+          "chain_code": "HW",
+          "chain_name": "智能硬件",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "完成电气安全、无线电、环保等合规认证，是整机进入销售渠道的前置条件。",
+          "upstream": [
+            "HW-UP-01"
+          ],
+          "downstream": [
+            "HW-DOWN-01"
+          ],
+          "adjacent": [
+            "HW-DOWN-01",
+            "HW-UP-01"
+          ],
+          "partners": [
+            "HW-MID-01"
+          ],
+          "example_company": "示例企业-严检-03"
+        },
+        {
+          "code": "HW-DOWN-01",
+          "name": "渠道分销与零售",
+          "name_en": "Distribution & Retail",
+          "chain_code": "HW",
+          "chain_name": "智能硬件",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "经销商、连锁卖场与电商渠道，承担整机的铺货与零售。",
+          "upstream": [
+            "HW-MID-01",
+            "HW-MID-03"
+          ],
+          "downstream": [
+            "HW-DOWN-02"
+          ],
+          "adjacent": [
+            "HW-DOWN-02",
+            "HW-MID-01",
+            "HW-MID-03"
+          ],
+          "partners": [
+            "HW-MID-01"
+          ],
+          "example_company": "示例企业-畅渠-01"
+        },
+        {
+          "code": "HW-DOWN-02",
+          "name": "售后服务与运维",
+          "name_en": "After-sales & Operations",
+          "chain_code": "HW",
+          "chain_name": "智能硬件",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "为终端用户提供保修、维修、设备运维与耗材供应。",
+          "upstream": [
+            "HW-DOWN-01",
+            "HW-MID-01",
+            "HW-MID-02"
+          ],
+          "downstream": [],
+          "adjacent": [
+            "HW-DOWN-01",
+            "HW-MID-01",
+            "HW-MID-02"
+          ],
+          "partners": [
+            "HW-DOWN-01"
+          ],
+          "example_company": "示例企业-维诺-02"
+        }
+      ]
+    },
+    {
+      "code": "MX",
+      "name": "新能源",
+      "name_en": "New Energy",
+      "definition": "从锂矿与正负极材料、电芯与储能系统集成，到充电网络与电力交易的清洁能源产业链。",
+      "segment_count": 8,
+      "segments": [
+        {
+          "code": "MX-UP-01",
+          "name": "锂矿与原材料",
+          "name_en": "Lithium Mining",
+          "chain_code": "MX",
+          "chain_name": "新能源",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "锂、钴、镍等关键金属的开采与初加工，是电芯成本的底层变量。",
+          "upstream": [],
+          "downstream": [
+            "MX-UP-02"
+          ],
+          "adjacent": [
+            "MX-UP-02"
+          ],
+          "partners": [
+            "MX-UP-02"
+          ],
+          "example_company": "示例企业-锂源-01"
+        },
+        {
+          "code": "MX-UP-02",
+          "name": "正负极与隔膜材料",
+          "name_en": "Cathode & Anode Materials",
+          "chain_code": "MX",
+          "chain_name": "新能源",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "正极、负极、电解液与隔膜等电芯核心材料的研发与规模生产。",
+          "upstream": [
+            "MX-UP-01"
+          ],
+          "downstream": [
+            "MX-MID-01",
+            "MX-MID-03"
+          ],
+          "adjacent": [
+            "MX-MID-01",
+            "MX-MID-03",
+            "MX-UP-01"
+          ],
+          "partners": [
+            "MX-MID-01"
+          ],
+          "example_company": "示例企业-材拓-02"
+        },
+        {
+          "code": "MX-MID-01",
+          "name": "电芯制造",
+          "name_en": "Battery Cell Manufacturing",
+          "chain_code": "MX",
+          "chain_name": "新能源",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "将材料做成电芯单体，输出能量密度与循环寿命指标。",
+          "upstream": [
+            "MX-UP-02"
+          ],
+          "downstream": [
+            "MX-MID-02",
+            "MX-MID-03"
+          ],
+          "adjacent": [
+            "MX-MID-02",
+            "MX-MID-03",
+            "MX-UP-02"
+          ],
+          "partners": [
+            "MX-MID-02",
+            "MX-UP-02"
+          ],
+          "example_company": "示例企业-芯能-01"
+        },
+        {
+          "code": "MX-MID-02",
+          "name": "储能系统集成",
+          "name_en": "Storage System Integration",
+          "chain_code": "MX",
+          "chain_name": "新能源",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "BMS、PCS、热管理与柜级集成，交付工商业与电网侧储能系统。",
+          "upstream": [
+            "MX-MID-01"
+          ],
+          "downstream": [
+            "MX-DOWN-01",
+            "MX-DOWN-02",
+            "MX-DOWN-03"
+          ],
+          "adjacent": [
+            "MX-DOWN-01",
+            "MX-DOWN-02",
+            "MX-DOWN-03",
+            "MX-MID-01"
+          ],
+          "partners": [
+            "MX-MID-01",
+            "MX-MID-03"
+          ],
+          "example_company": "示例企业-储能合-02"
+        },
+        {
+          "code": "MX-MID-03",
+          "name": "光伏与逆变器",
+          "name_en": "PV Modules & Inverters",
+          "chain_code": "MX",
+          "chain_name": "新能源",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "组件与逆变器制造，与储能协同构成光储一体化方案。",
+          "upstream": [
+            "MX-MID-01",
+            "MX-UP-02"
+          ],
+          "downstream": [
+            "MX-DOWN-01",
+            "MX-DOWN-03"
+          ],
+          "adjacent": [
+            "MX-DOWN-01",
+            "MX-DOWN-03",
+            "MX-MID-01",
+            "MX-UP-02"
+          ],
+          "partners": [
+            "MX-MID-02"
+          ],
+          "example_company": "示例企业-光合-03"
+        },
+        {
+          "code": "MX-DOWN-01",
+          "name": "充电网络运营",
+          "name_en": "Charging Network Operator",
+          "chain_code": "MX",
+          "chain_name": "新能源",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "充电桩建设与运营、场站调度与计费结算，连接车与电网。",
+          "upstream": [
+            "MX-MID-02",
+            "MX-MID-03"
+          ],
+          "downstream": [
+            "MX-DOWN-02"
+          ],
+          "adjacent": [
+            "MX-DOWN-02",
+            "MX-MID-02",
+            "MX-MID-03"
+          ],
+          "partners": [
+            "MX-MID-02"
+          ],
+          "example_company": "示例企业-充联-01"
+        },
+        {
+          "code": "MX-DOWN-02",
+          "name": "电动出行与终端客户",
+          "name_en": "E-mobility End Users",
+          "chain_code": "MX",
+          "chain_name": "新能源",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "乘用车、商用车、园区与工商业园区的终端用电用能方。",
+          "upstream": [
+            "MX-DOWN-01",
+            "MX-MID-02"
+          ],
+          "downstream": [],
+          "adjacent": [
+            "MX-DOWN-01",
+            "MX-MID-02"
+          ],
+          "partners": [
+            "MX-DOWN-01"
+          ],
+          "example_company": "示例企业-行远-02"
+        },
+        {
+          "code": "MX-DOWN-03",
+          "name": "电力交易与碳资产",
+          "name_en": "Power Trading & Carbon Assets",
+          "chain_code": "MX",
+          "chain_name": "新能源",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "绿电交易、需求响应与碳资产开发，为储能与光伏资产变现。",
+          "upstream": [
+            "MX-MID-02",
+            "MX-MID-03"
+          ],
+          "downstream": [],
+          "adjacent": [
+            "MX-MID-02",
+            "MX-MID-03"
+          ],
+          "partners": [
+            "MX-MID-02"
+          ],
+          "example_company": "示例企业-绿账-03"
+        }
+      ]
+    },
+    {
+      "code": "YX",
+      "name": "生物医药",
+      "name_en": "Bio-pharma",
+      "definition": "从原料药与科研试剂、研发与生产外包，到临床与商业流通的药械产业链。",
+      "segment_count": 8,
+      "segments": [
+        {
+          "code": "YX-UP-01",
+          "name": "原料药与中间体",
+          "name_en": "API & Intermediates",
+          "chain_code": "YX",
+          "chain_name": "生物医药",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "化学与生物合成的原料药及关键中间体，决定制剂成本与供应稳定性。",
+          "upstream": [],
+          "downstream": [
+            "YX-MID-02"
+          ],
+          "adjacent": [
+            "YX-MID-02"
+          ],
+          "partners": [
+            "YX-MID-02",
+            "YX-UP-02"
+          ],
+          "example_company": "示例企业-原合-01"
+        },
+        {
+          "code": "YX-UP-02",
+          "name": "科研试剂与耗材",
+          "name_en": "Research Reagents & Consumables",
+          "chain_code": "YX",
+          "chain_name": "生物医药",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "抗体、酶、培养基与实验耗材，支撑药物发现阶段的实验。",
+          "upstream": [],
+          "downstream": [
+            "YX-MID-01",
+            "YX-MID-02"
+          ],
+          "adjacent": [
+            "YX-MID-01",
+            "YX-MID-02"
+          ],
+          "partners": [
+            "YX-MID-01"
+          ],
+          "example_company": "示例企业-试研-02"
+        },
+        {
+          "code": "YX-UP-03",
+          "name": "制药装备与耗材",
+          "name_en": "Pharma Equipment",
+          "chain_code": "YX",
+          "chain_name": "生物医药",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "反应釜、冻干机、层析设备与一次性耗材，保障规模化生产的工艺合规。",
+          "upstream": [],
+          "downstream": [
+            "YX-MID-02"
+          ],
+          "adjacent": [
+            "YX-MID-02"
+          ],
+          "partners": [
+            "YX-MID-02"
+          ],
+          "example_company": "示例企业-装臻-03"
+        },
+        {
+          "code": "YX-MID-01",
+          "name": "研发外包 CRO",
+          "name_en": "Contract Research",
+          "chain_code": "YX",
+          "chain_name": "生物医药",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "承担药物发现、临床前研究与临床运营，帮助药企压缩研发周期。",
+          "upstream": [
+            "YX-UP-02"
+          ],
+          "downstream": [
+            "YX-MID-03"
+          ],
+          "adjacent": [
+            "YX-MID-03",
+            "YX-UP-02"
+          ],
+          "partners": [
+            "YX-MID-02",
+            "YX-MID-03"
+          ],
+          "example_company": "示例企业-研捷-01"
+        },
+        {
+          "code": "YX-MID-02",
+          "name": "生产外包 CDMO",
+          "name_en": "Contract Development & Manufacturing",
+          "chain_code": "YX",
+          "chain_name": "生物医药",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "承接工艺开发与商业批生产，输出符合 GMP 的成品制剂。",
+          "upstream": [
+            "YX-UP-01",
+            "YX-UP-02",
+            "YX-UP-03"
+          ],
+          "downstream": [
+            "YX-MID-03"
+          ],
+          "adjacent": [
+            "YX-MID-03",
+            "YX-UP-01",
+            "YX-UP-02",
+            "YX-UP-03"
+          ],
+          "partners": [
+            "YX-MID-03",
+            "YX-UP-01"
+          ],
+          "example_company": "示例企业-制合-02"
+        },
+        {
+          "code": "YX-MID-03",
+          "name": "临床与注册",
+          "name_en": "Clinical & Regulatory",
+          "chain_code": "YX",
+          "chain_name": "生物医药",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "临床试验执行与药械注册申报，是产品获批上市前的必经环节。",
+          "upstream": [
+            "YX-MID-01",
+            "YX-MID-02"
+          ],
+          "downstream": [
+            "YX-DOWN-01"
+          ],
+          "adjacent": [
+            "YX-DOWN-01",
+            "YX-MID-01",
+            "YX-MID-02"
+          ],
+          "partners": [
+            "YX-MID-01"
+          ],
+          "example_company": "示例企业-证途-03"
+        },
+        {
+          "code": "YX-DOWN-01",
+          "name": "商业分销与配送",
+          "name_en": "Commercial Distribution",
+          "chain_code": "YX",
+          "chain_name": "生物医药",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "医药商业公司与第三方物流，承担冷链与合规配送。",
+          "upstream": [
+            "YX-MID-03"
+          ],
+          "downstream": [
+            "YX-DOWN-02"
+          ],
+          "adjacent": [
+            "YX-DOWN-02",
+            "YX-MID-03"
+          ],
+          "partners": [
+            "YX-DOWN-02"
+          ],
+          "example_company": "示例企业-通药-01"
+        },
+        {
+          "code": "YX-DOWN-02",
+          "name": "医院与连锁药房",
+          "name_en": "Hospitals & Pharmacy Chains",
+          "chain_code": "YX",
+          "chain_name": "生物医药",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "医疗机构与终端药房，是药品与器械的最终使用场景。",
+          "upstream": [
+            "YX-DOWN-01"
+          ],
+          "downstream": [],
+          "adjacent": [
+            "YX-DOWN-01"
+          ],
+          "partners": [
+            "YX-DOWN-01"
+          ],
+          "example_company": "示例企业-康诊-02"
+        }
+      ]
+    },
+    {
+      "code": "MY",
+      "name": "企业软件",
+      "name_en": "Enterprise Software",
+      "definition": "从云基础设施与模型能力，到应用软件开发与实施，再到企业客户运营的软件产业链。",
+      "segment_count": 8,
+      "segments": [
+        {
+          "code": "MY-UP-01",
+          "name": "云基础设施",
+          "name_en": "Cloud Infrastructure",
+          "chain_code": "MY",
+          "chain_name": "企业软件",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "IaaS 与数据中心资源，是 SaaS 与私有化部署的底座。",
+          "upstream": [],
+          "downstream": [
+            "MY-MID-01",
+            "MY-MID-03",
+            "MY-UP-02"
+          ],
+          "adjacent": [
+            "MY-MID-01",
+            "MY-MID-03",
+            "MY-UP-02"
+          ],
+          "partners": [
+            "MY-MID-01"
+          ],
+          "example_company": "示例企业-云锚-01"
+        },
+        {
+          "code": "MY-UP-02",
+          "name": "大模型与算法",
+          "name_en": "Foundation Models & Algorithms",
+          "chain_code": "MY",
+          "chain_name": "企业软件",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "提供通用与行业大模型、向量检索与算法能力，供应用层调用。",
+          "upstream": [
+            "MY-UP-01"
+          ],
+          "downstream": [
+            "MY-MID-01",
+            "MY-MID-03"
+          ],
+          "adjacent": [
+            "MY-MID-01",
+            "MY-MID-03",
+            "MY-UP-01"
+          ],
+          "partners": [
+            "MY-MID-01"
+          ],
+          "example_company": "示例企业-模豆-02"
+        },
+        {
+          "code": "MY-UP-03",
+          "name": "行业数据集与知识库",
+          "name_en": "Domain Datasets",
+          "chain_code": "MY",
+          "chain_name": "企业软件",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "提供经授权的行业语料与结构化数据，形成垂直知识库。",
+          "upstream": [],
+          "downstream": [
+            "MY-MID-01"
+          ],
+          "adjacent": [
+            "MY-MID-01"
+          ],
+          "partners": [
+            "MY-MID-01"
+          ],
+          "example_company": "示例企业-知栈-03"
+        },
+        {
+          "code": "MY-MID-01",
+          "name": "SaaS 应用研发",
+          "name_en": "SaaS Product Engineering",
+          "chain_code": "MY",
+          "chain_name": "企业软件",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "面向具体场景构建 SaaS 产品，把底座能力封装成可售卖的软件。",
+          "upstream": [
+            "MY-UP-01",
+            "MY-UP-02",
+            "MY-UP-03"
+          ],
+          "downstream": [
+            "MY-DOWN-01",
+            "MY-MID-02",
+            "MY-MID-03"
+          ],
+          "adjacent": [
+            "MY-DOWN-01",
+            "MY-MID-02",
+            "MY-MID-03",
+            "MY-UP-01",
+            "MY-UP-02",
+            "MY-UP-03"
+          ],
+          "partners": [
+            "MY-MID-02",
+            "MY-UP-02"
+          ],
+          "example_company": "示例企业-软匠-01"
+        },
+        {
+          "code": "MY-MID-02",
+          "name": "实施与集成",
+          "name_en": "Implementation & Integration",
+          "chain_code": "MY",
+          "chain_name": "企业软件",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "负责交付实施、与客户既有系统集成以及数据迁移。",
+          "upstream": [
+            "MY-MID-01"
+          ],
+          "downstream": [
+            "MY-DOWN-02"
+          ],
+          "adjacent": [
+            "MY-DOWN-02",
+            "MY-MID-01"
+          ],
+          "partners": [
+            "MY-MID-01"
+          ],
+          "example_company": "示例企业-接合-02"
+        },
+        {
+          "code": "MY-MID-03",
+          "name": "安全与合规",
+          "name_en": "Security & Compliance",
+          "chain_code": "MY",
+          "chain_name": "企业软件",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "提供等保测评、数据安全与合规咨询，是企业上云前的准入门槛。",
+          "upstream": [
+            "MY-MID-01",
+            "MY-UP-01",
+            "MY-UP-02"
+          ],
+          "downstream": [
+            "MY-DOWN-01"
+          ],
+          "adjacent": [
+            "MY-DOWN-01",
+            "MY-MID-01",
+            "MY-UP-01",
+            "MY-UP-02"
+          ],
+          "partners": [
+            "MY-MID-01"
+          ],
+          "example_company": "示例企业-安证-03"
+        },
+        {
+          "code": "MY-DOWN-01",
+          "name": "渠道与生态合作",
+          "name_en": "Channel & Ecosystem",
+          "chain_code": "MY",
+          "chain_name": "企业软件",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "代理商、系统集成商与云市场渠道，帮助软件放大销售半径。",
+          "upstream": [
+            "MY-MID-01",
+            "MY-MID-03"
+          ],
+          "downstream": [
+            "MY-DOWN-02"
+          ],
+          "adjacent": [
+            "MY-DOWN-02",
+            "MY-MID-01",
+            "MY-MID-03"
+          ],
+          "partners": [
+            "MY-MID-01"
+          ],
+          "example_company": "示例企业-拓链-01"
+        },
+        {
+          "code": "MY-DOWN-02",
+          "name": "企业客户数字化运营",
+          "name_en": "Enterprise Digital Operations",
+          "chain_code": "MY",
+          "chain_name": "企业软件",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "终端企业客户，把软件嵌入日常经营并产生续费与增购。",
+          "upstream": [
+            "MY-DOWN-01",
+            "MY-MID-02"
+          ],
+          "downstream": [],
+          "adjacent": [
+            "MY-DOWN-01",
+            "MY-MID-02"
+          ],
+          "partners": [
+            "MY-DOWN-01"
+          ],
+          "example_company": "示例企业-营启-02"
+        }
+      ]
+    },
+    {
+      "code": "BP",
+      "name": "消费品牌",
+      "name_en": "Consumer Brands",
+      "definition": "从原料与包装供应、OEM 代工与代运营，到分销零售与会员复购的消费品产业链。",
+      "segment_count": 8,
+      "segments": [
+        {
+          "code": "BP-UP-01",
+          "name": "原料供应",
+          "name_en": "Raw Materials",
+          "chain_code": "BP",
+          "chain_name": "消费品牌",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "食品配料、化工原料与天然原料，决定产品配方与成本。",
+          "upstream": [],
+          "downstream": [
+            "BP-MID-01",
+            "BP-UP-02"
+          ],
+          "adjacent": [
+            "BP-MID-01",
+            "BP-UP-02"
+          ],
+          "partners": [
+            "BP-UP-02"
+          ],
+          "example_company": "示例企业-料源-01"
+        },
+        {
+          "code": "BP-UP-02",
+          "name": "包装与印刷",
+          "name_en": "Packaging & Printing",
+          "chain_code": "BP",
+          "chain_name": "消费品牌",
+          "layer": "UP",
+          "layer_name": "上游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "容器、纸盒与标签印刷，影响产品外观与合规标识。",
+          "upstream": [
+            "BP-UP-01"
+          ],
+          "downstream": [
+            "BP-MID-01",
+            "BP-MID-03"
+          ],
+          "adjacent": [
+            "BP-MID-01",
+            "BP-MID-03",
+            "BP-UP-01"
+          ],
+          "partners": [
+            "BP-MID-01"
+          ],
+          "example_company": "示例企业-包御-02"
+        },
+        {
+          "code": "BP-MID-01",
+          "name": "OEM 代工制造",
+          "name_en": "Contract Manufacturing",
+          "chain_code": "BP",
+          "chain_name": "消费品牌",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "承接配方打样与规模化生产，输出可售卖的成品。",
+          "upstream": [
+            "BP-UP-01",
+            "BP-UP-02"
+          ],
+          "downstream": [
+            "BP-DOWN-02",
+            "BP-DOWN-03",
+            "BP-MID-02",
+            "BP-MID-03"
+          ],
+          "adjacent": [
+            "BP-DOWN-02",
+            "BP-DOWN-03",
+            "BP-MID-02",
+            "BP-MID-03",
+            "BP-UP-01",
+            "BP-UP-02"
+          ],
+          "partners": [
+            "BP-MID-03",
+            "BP-UP-02"
+          ],
+          "example_company": "示例企业-代工坊-01"
+        },
+        {
+          "code": "BP-MID-02",
+          "name": "品牌运营与设计",
+          "name_en": "Brand Operations & Design",
+          "chain_code": "BP",
+          "chain_name": "消费品牌",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "品牌定位、产品企划与视觉设计，塑造溢价能力。",
+          "upstream": [
+            "BP-MID-01"
+          ],
+          "downstream": [
+            "BP-MID-03"
+          ],
+          "adjacent": [
+            "BP-MID-01",
+            "BP-MID-03"
+          ],
+          "partners": [
+            "BP-MID-03"
+          ],
+          "example_company": "示例企业-牌屿-02"
+        },
+        {
+          "code": "BP-MID-03",
+          "name": "内容营销与代运营",
+          "name_en": "Content Marketing & E-commerce Ops",
+          "chain_code": "BP",
+          "chain_name": "消费品牌",
+          "layer": "MID",
+          "layer_name": "中游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "内容种草、直播与店铺代运营，驱动线上成交。",
+          "upstream": [
+            "BP-MID-01",
+            "BP-MID-02",
+            "BP-UP-02"
+          ],
+          "downstream": [
+            "BP-DOWN-01"
+          ],
+          "adjacent": [
+            "BP-DOWN-01",
+            "BP-MID-01",
+            "BP-MID-02",
+            "BP-UP-02"
+          ],
+          "partners": [
+            "BP-DOWN-01"
+          ],
+          "example_company": "示例企业-播间-03"
+        },
+        {
+          "code": "BP-DOWN-01",
+          "name": "分销零售与电商平台",
+          "name_en": "Distribution & E-commerce",
+          "chain_code": "BP",
+          "chain_name": "消费品牌",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 1,
+          "status": "L1",
+          "definition": "商超、便利店与电商平台，是品牌触达消费者的主渠道。",
+          "upstream": [
+            "BP-MID-03"
+          ],
+          "downstream": [
+            "BP-DOWN-02",
+            "BP-DOWN-03"
+          ],
+          "adjacent": [
+            "BP-DOWN-02",
+            "BP-DOWN-03",
+            "BP-MID-03"
+          ],
+          "partners": [
+            "BP-MID-03"
+          ],
+          "example_company": "示例企业-汇零-01"
+        },
+        {
+          "code": "BP-DOWN-02",
+          "name": "会员与复购运营",
+          "name_en": "Membership & Retention",
+          "chain_code": "BP",
+          "chain_name": "消费品牌",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 2,
+          "status": "L1",
+          "definition": "会员体系、私域社群与复购激励，提升客户生命周期价值。",
+          "upstream": [
+            "BP-DOWN-01",
+            "BP-MID-01"
+          ],
+          "downstream": [],
+          "adjacent": [
+            "BP-DOWN-01",
+            "BP-MID-01"
+          ],
+          "partners": [
+            "BP-DOWN-01"
+          ],
+          "example_company": "示例企业-复享-02"
+        },
+        {
+          "code": "BP-DOWN-03",
+          "name": "物流与仓储配送",
+          "name_en": "Logistics & Warehousing",
+          "chain_code": "BP",
+          "chain_name": "消费品牌",
+          "layer": "DOWN",
+          "layer_name": "下游",
+          "seq": 3,
+          "status": "L1",
+          "definition": "仓配一体与冷链配送，保障履约时效与损耗控制。",
+          "upstream": [
+            "BP-DOWN-01",
+            "BP-MID-01"
+          ],
+          "downstream": [],
+          "adjacent": [
+            "BP-DOWN-01",
+            "BP-MID-01"
+          ],
+          "partners": [
+            "BP-DOWN-01"
+          ],
+          "example_company": "示例企业-运仓-03"
+        }
+      ]
+    }
+  ],
+  "statistics": {
+    "chain_count": 5,
+    "segment_count": 40,
+    "relation_count": 55,
+    "cross_chain_bridge_count": 2
+  }
+}

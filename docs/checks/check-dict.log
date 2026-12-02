@@ -1,0 +1,29 @@
+# step=check-dict exit=0 cmd=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe tools/check_dict.py
+[check] 结构字段与编码格式
+        产业链数=5
+        环节总数=40 唯一编码=40
+[check] 覆盖度：每条产业链不少于 6 个环节且上中下游齐全
+        HW 智能硬件：环节 8（UP 3 / MID 3 / DOWN 2）
+        MX 新能源：环节 8（UP 2 / MID 3 / DOWN 3）
+        YX 生物医药：环节 8（UP 3 / MID 3 / DOWN 2）
+        MY 企业软件：环节 8（UP 3 / MID 3 / DOWN 2）
+        BP 消费品牌：环节 8（UP 2 / MID 3 / DOWN 3）
+[check] 引用完整性：编码存在、不自指、上下游双向自洽
+        关系边数=55（每条下游边恰好对应一条上游边）
+[check] 关系图无环（Kahn 拓扑排序）
+        拓扑排序覆盖 40/40 个环节
+[check] 典型合作对象：引用存在、不自指、与关系图有关联
+        合作对象引用总数=49，关联规则命中={'adjacent': 40, 'sibling': 9}
+[check] 跨链桥接
+        跨链桥接数=2
+[check] 虚构企业示例与保密声明
+        虚构企业示例=40 个，全部以「示例企业-」前缀标注
+[check] xlsx 与 JSON 交叉核对
+        xlsx 行数=40，逐字段比对列数=15
+[check] 统计字段
+        statistics={"chain_count": 5, "segment_count": 40, "relation_count": 55, "cross_chain_bridge_count": 2}
+[check] 关系图与 DOT 一致性
+        SVG bytes=25122 节点=40 链内边=55 跨链边=2
+
+[summary] assertions=2536 failures=0
+RESULT: PASS

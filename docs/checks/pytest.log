@@ -1,0 +1,48 @@
+# step=pytest exit=0 cmd=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.7.0'}, 'Plugins': {'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI接单\Clawhunt-2\_tmp\2381_stage
+configfile: pytest.ini
+testpaths: tests
+plugins: asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 30 items
+
+tests/test_dict.py::test_dataset_loads PASSED                            [  3%]
+tests/test_dict.py::test_ac1_chain_has_at_least_six_segments[HW] PASSED  [  6%]
+tests/test_dict.py::test_ac1_chain_has_at_least_six_segments[MX] PASSED  [ 10%]
+tests/test_dict.py::test_ac1_chain_has_at_least_six_segments[YX] PASSED  [ 13%]
+tests/test_dict.py::test_ac1_chain_has_at_least_six_segments[MY] PASSED  [ 16%]
+tests/test_dict.py::test_ac1_chain_has_at_least_six_segments[BP] PASSED  [ 20%]
+tests/test_dict.py::test_ac1_chain_covers_all_three_layers[HW] PASSED    [ 23%]
+tests/test_dict.py::test_ac1_chain_covers_all_three_layers[MX] PASSED    [ 26%]
+tests/test_dict.py::test_ac1_chain_covers_all_three_layers[YX] PASSED    [ 30%]
+tests/test_dict.py::test_ac1_chain_covers_all_three_layers[MY] PASSED    [ 33%]
+tests/test_dict.py::test_ac1_chain_covers_all_three_layers[BP] PASSED    [ 36%]
+tests/test_dict.py::test_ac1_at_least_five_chains PASSED                 [ 40%]
+tests/test_dict.py::test_ac2_every_segment_has_upstream_or_downstream PASSED [ 43%]
+tests/test_dict.py::test_ac2_all_referenced_codes_exist PASSED           [ 46%]
+tests/test_dict.py::test_ac2_no_self_reference PASSED                    [ 50%]
+tests/test_dict.py::test_ac2_upstream_downstream_are_reciprocal PASSED   [ 53%]
+tests/test_dict.py::test_ac2_adjacent_matches_upstream_plus_downstream PASSED [ 56%]
+tests/test_dict.py::test_graph_is_acyclic PASSED                         [ 60%]
+tests/test_dict.py::test_every_segment_has_required_fields PASSED        [ 63%]
+tests/test_dict.py::test_codes_follow_encoding_rule PASSED               [ 66%]
+tests/test_dict.py::test_all_examples_are_fictional PASSED               [ 70%]
+tests/test_dict.py::test_xlsx_matches_json PASSED                        [ 73%]
+tests/test_dict.py::test_xlsx_relations_sheet_edge_count PASSED          [ 76%]
+tests/test_dict.py::test_ac3_svg_exists_and_contains_every_segment PASSED [ 80%]
+tests/test_dict.py::test_ac3_dot_matches_json_edge_count PASSED          [ 83%]
+tests/test_dict.py::test_check_dict_full_suite_passes PASSED             [ 86%]
+tests/test_dict.py::test_check_dict_script_exit_code_zero PASSED         [ 90%]
+tests/test_dict.py::test_negative_control_broken_reference_is_detected PASSED [ 93%]
+tests/test_dict.py::test_negative_control_broken_symmetry_is_detected PASSED [ 96%]
+tests/test_dict.py::test_negative_control_missing_chain_is_detected PASSED [100%]
+
+============================= 30 passed in 0.88s ==============================
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

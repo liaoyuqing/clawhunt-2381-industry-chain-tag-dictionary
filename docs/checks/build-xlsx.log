@@ -1,0 +1,2 @@
+# step=build-xlsx exit=0 cmd=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe tools/build_xlsx.py
+OK wrote dist\chains.xlsx sheets=4 segments=40

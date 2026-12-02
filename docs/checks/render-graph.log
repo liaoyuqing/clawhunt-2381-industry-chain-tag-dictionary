@@ -1,0 +1,3 @@
+# step=render-graph exit=3 cmd=C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe tools/render_graph.py
+OK wrote docs\chain-graph.dot
+ERR 未找到 Graphviz dot，可安装 Graphviz 后重跑；DOT 已生成
